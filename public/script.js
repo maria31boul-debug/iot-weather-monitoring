@@ -81,8 +81,7 @@ async function loadReadings() {
     const response = await fetch("/api/readings/last24");
 
     if (!response.ok) {
-        const errorData = await response.json();
-        throw new Error(errorData.message || "Failed to fetch weather");
+        throw new Error("Cannot load weather history");
     }
 
     const readings = await response.json();
