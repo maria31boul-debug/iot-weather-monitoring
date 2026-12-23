@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <div class="dashboard">
+
+        <aside class="sidebar">
+            <div class="logo">☁ Weather<span>IoT</span></div>
+
+            <nav>
+                <a href="#" class="active">▦ Dashboard</a>
+                <a href="#weather">☀ Weather</a>
+                <a href="#history">◷ History</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <p>IoT Monitoring System</p>
+                <small>Version 1.0</small>
+            </div>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h1>Weather Dashboard</h1>
+                    <p>Monitor your environment in real time</p>
+                </div>
+
+                <div class="location">
+                    <span>📍</span>
+                    <div>
+                        <strong>Algiers, Algeria</strong>
+                        <small>Weather Station</small>
+                    </div>
+                </div>
+            </header>
+
+            <section class="welcome">
+                <div>
+                    <p class="welcome-label">WELCOME TO YOUR DASHBOARD</p>
+                    <h2>Weather Overview</h2>
+                    <p>Track temperature and humidity measurements.</p>
+                </div>
+                <div class="weather-icon">🌤️</div>
+            </section>
+
+            <section class="stats" id="weather">
+
+                <div class="stat-card temperature-card">
+                    <div class="card-top">
+                        <span>Temperature</span>
+                        <span class="stat-icon">🌡️</span>
+                    </div>
+                    <h2><span id="temperature">--</span><small>°C</small></h2>
+                    <p>Current temperature</p>
+                </div>
+
+                <div class="stat-card humidity-card">
+                    <div class="card-top">
+                        <span>Humidity</span>
+                        <span class="stat-icon">💧</span>
+                    </div>
+                    <h2><span id="humidity">--</span><small>%</small></h2>
+                    <p>Relative humidity</p>
+                </div>
+
+                <div class="stat-card status-card">
+                    <div class="card-top">
+                        <span>System Status</span>
+                        <span class="stat-icon">📡</span>
+                    </div>
+                    <h2 class="online">Online</h2>
+                    <p>Weather monitoring active</p>
+                </div>
+
+            </section>
+
+            <section class="chart-section">
+                <div class="section-heading">
+                    <div>
+                        <h2>Temperature History</h2>
+                        <p>Measurements during the last 24 hours</p>
+                    </div>
+                    <span class="chart-label">Last 24 hours</span>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="temperatureChart"></canvas>
+                </div>
+            </section>
+
+            <section class="history-section" id="history">
+                <div class="section-heading">
+                    <div>
+                        <h2>Recent Measurements</h2>
+                        <p>Weather readings stored in the database</p>
+                    </div>
+
+                    <button id="fetchBtn">↻ Fetch Now</button>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Temperature</th>
+                                <th>Humidity</th>
+                                <th>Timestamp</th>
+                            </tr>
+                        </thead>
+                        <tbody id="readingsTable">
+                            <tr>
+                                <td colspan="3">Loading measurements...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <footer>
+                IoT Weather Monitoring System © 2026
+            </footer>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
