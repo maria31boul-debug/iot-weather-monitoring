@@ -13,7 +13,8 @@ router.post("/readings/fetch-now", async (req, res) => {
         const reading = await Reading.create(data);
 
         res.json(reading);
-    } catch (error) {
+    }catch (error) {
+        console.error("Fetch Now Error:", error);
         res.status(500).json({ message: error.message });
     }
 });
