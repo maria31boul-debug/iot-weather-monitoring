@@ -1,4 +1,5 @@
 
+
 const express = require("express");
 const router = express.Router();
 
@@ -8,14 +9,27 @@ const fetchWeather = require("../utils/fetchWeather");
 // Fetch and store a new reading
 router.post("/readings/fetch-now", async (req, res) => {
     try {
+        console.log("STEP 1: Fetching weather...");
+
         const data = await fetchWeather();
+
+        console.log("STEP 2: Weather data received:", data);
 
         const reading = await Reading.create(data);
 
-        res.json(reading);
+        console.log("STEP 3: Reading saved to MongoDB:", reading);
+
+        res.status(200).json(reading);
+
     } catch (error) {
-        console.error("Fetch Now Error:", error);
-        res.status(500).json({ message: error.message });
+        console.error("FETCH NOW ERROR:", error);
+        console.error("ERROR MESSAGE:", error.message);
+        console.error("ERROR STACK:", error.stack);
+
+        res.status(500).json({
+            message: error.message,
+            name: error.name
+        });
     }
 });
 
