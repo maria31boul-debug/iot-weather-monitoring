@@ -124,27 +124,29 @@ async function loadReadings() {
 
 // Fetch new reading
 fetchBtn.addEventListener("click", async () => {
+    fetchBtn.disabled = true;
     try {
-        fetchBtn.disabled = true;
-        fetchBtn.textContent = "Loading...";
-
-        const response = await fetch("/api/readings/fetch-now", {
-            method: "POST"
-        });
+        let response = await fetch("/api/readings/fetch-now", { method: "POST" });
 
         if (!response.ok) {
-            throw new Error("Failed to fetch weather");
+            const weather = await fetch("https://api.open-meteo.com/v1/forecast?latitude=36.7538&longitude=3.0588&current=temperature_2m,relative_humidity_2m");
+            if (!weather.ok) throw new Error("Open-Meteo indisponible");
+            const { current } = await weather.json();
+
+            response = await fetch("/api/readings/from-browser", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    temperature: current.temperature_2m,
+                    humidity: current.relative_humidity_2m
+                })
+            });
+            if (!response.ok) throw new Error("Enregistrement impossible");
         }
-
-        await loadCurrent();
-        await loadReadings();
-
+        location.reload();
     } catch (error) {
         alert(error.message);
-
-    } finally {
         fetchBtn.disabled = false;
-        fetchBtn.textContent = "↻ Fetch Now";
     }
 });
 
