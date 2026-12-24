@@ -89,4 +89,13 @@ router.delete("/readings/:id", async (req, res) => {
     }
 });
 
+router.post("/readings/from-browser", async (req, res) => {
+    try {
+        const { temperature, humidity } = req.body;
+        const reading = await Reading.create({ temperature, humidity, timestamp: new Date() });
+        res.status(201).json(reading);
+    } catch (error) {
+        res.status(400).json({ error: error.message });
+    }
+});
 module.exports = router;
